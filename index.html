@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Chess</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="brand">
+      <span class="brand-mark">&#9822;</span>
+      <span class="brand-name">3D Chess</span>
+    </header>
+
+    <div class="hud-actions panel" id="hud-actions" aria-label="Game actions">
+      <button id="undo" class="btn" type="button">Undo</button>
+    </div>
+
+    <div class="overlay menu-overlay" id="start-menu" role="dialog" aria-label="Main menu">
+      <div class="menu-card panel">
+        <span class="menu-mark">&#9822;</span>
+        <h1>3D Chess</h1>
+        <p class="menu-sub">Choose how you want to play</p>
+
+        <div class="menu-group">
+          <span class="menu-label">Modes</span>
+          <div class="segmented" id="menu-modes" role="radiogroup" aria-label="Game mode">
+            <button type="button" class="seg active" data-mode="solo" role="radio" aria-checked="true">vs Computer</button>
+            <button type="button" class="seg" data-mode="local" role="radio" aria-checked="false">Two Players</button>
+          </div>
+        </div>
+
+        <div class="menu-group" id="menu-difficulty-wrap">
+          <span class="menu-label">Computer skill</span>
+          <div class="segmented" id="menu-difficulty" role="radiogroup" aria-label="Computer difficulty">
+            <button type="button" class="seg" data-difficulty="easy" role="radio" aria-checked="false">Easy</button>
+            <button type="button" class="seg active" data-difficulty="medium" role="radio" aria-checked="true">Medium</button>
+            <button type="button" class="seg" data-difficulty="hard" role="radio" aria-checked="false">Hard</button>
+          </div>
+        </div>
+
+        <button type="button" class="toggle" id="menu-autoflip" aria-pressed="true">
+          <span class="toggle-knob"></span>
+          <span class="toggle-text">Auto-turn camera: <strong>ON</strong></span>
+        </button>
+
+        <button id="menu-start" class="btn primary menu-start" type="button">Start Game</button>
+      </div>
+    </div>
+
+    <aside class="moves-panel panel" aria-label="Move history">
+      <h2>Moves</h2>
+      <ol id="moves" class="moves"></ol>
+    </aside>
+
+    <div class="status-pill" id="status" role="status">White to move</div>
+
+    <div class="overlay hidden" id="promo-overlay" role="dialog" aria-label="Choose promotion">
+      <div class="promo-card panel">
+        <p>Promote to</p>
+        <div class="promo-buttons">
+          <button type="button" data-promo="q" title="Queen">&#9819;</button>
+          <button type="button" data-promo="r" title="Rook">&#9820;</button>
+          <button type="button" data-promo="b" title="Bishop">&#9821;</button>
+          <button type="button" data-promo="n" title="Knight">&#9822;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="banner" role="dialog" aria-live="assertive">
+      <div class="banner-card panel">
+        <p class="banner-kicker">Game over</p>
+        <h2 id="banner-title">Checkmate</h2>
+        <p id="banner-sub">White wins</p>
+        <button id="banner-new" class="btn primary" type="button">Play Again</button>
+      </div>
+    </div>
+
+    <p class="hint">Drag to orbit &middot; Scroll to zoom &middot; Click a piece to see its moves</p>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
