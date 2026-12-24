@@ -1,6 +1,12 @@
 # 3D Chess
 
-Browser 3D chess with realistic wooden board, procedurally sculpted Staunton pieces, and smooth animations. Two offline modes: **Solo vs Computer** (Easy / Medium / Hard) and **Two Players (Offline)**.
+![3D Chess gameplay](docs/screenshot-board.png)
+
+Browser 3D chess with realistic wooden board, procedurally sculpted Staunton pieces, and smooth animations. Two offline modes: **vs Computer** (Easy / Medium / Hard) and **Two Players (Offline)**.
+
+<p align="center">
+  <img src="docs/screenshot-menu.png" alt="Start menu" width="480" />
+</p>
 
 ## Run
 
